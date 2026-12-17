@@ -1,0 +1,88 @@
+{
+  "name": "Competitive_Analysis_Main_Workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "=9e469675-c5dd-4605-ae32-e0976d47c9d5",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.3,
+      "position": [
+        0,
+        0
+      ],
+      "id": "404fae20-c78e-4174-a803-3beda16dc6e6",
+      "name": "Webhook",
+      "webhookId": "9e469675-c5dd-4605-ae32-e0976d47c9d5"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "74c097c1-3cd1-4415-852e-b33c4660a948",
+              "name": "businessName",
+              "value": "={{ $json.body.businessName }}",
+              "type": "string"
+            },
+            {
+              "id": "731f89d2-2f80-4de9-a4fe-3b68c02e5ec7",
+              "name": "domain",
+              "value": "={{ $json.body.domain}}",
+              "type": "string"
+            },
+            {
+              "id": "e5d8983e-0bdf-4d50-9d17-08390d0c4904",
+              "name": "location",
+              "value": "=\t{{ $json.body.location }}",
+              "type": "string"
+            },
+            {
+              "id": "288834c8-21f3-45db-be80-2fc9ac79b1d7",
+              "name": "goal",
+              "value": "={{ $json.body.goal }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        224,
+        208
+      ],
+      "id": "23a19fe4-5488-4fbb-a13d-e1c2c5e94463",
+      "name": "Edit Fields"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "43255f67-b7fb-4b24-bb56-b83eb82e302f",
+  "meta": {
+    "instanceId": "b757a295262ca3120f3ca36e2a1908f6ad6d9cf14b3e8e038d7d8bef502b5d84"
+  },
+  "nodeGroups": [],
+  "id": "RMUpIHv1Hkd5OLu3",
+  "tags": []
+}
